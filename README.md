@@ -27,10 +27,9 @@ The current local codebase already gives a starting point:
 
 Observed limits in the current prototype:
 
-- the parser loop in `AI_parser.py` is wrong and likely passes the chunk index instead of chunk text;
-- the app assumes fragile local imports;
-- `url_lister.py` is incomplete;
-- the checked-in `chromedriver.exe` is Windows-specific;
+- the current Streamlit flow is still a prototype;
+- the local Selenium fetcher should become a fallback tool, not the whole research system;
+- `chromedriver.exe` is local-only and ignored; prefer a system ChromeDriver or `CHROMEDRIVER_PATH`;
 - the project has almost no tests;
 - the old flow focuses on one scraped page, not a multi-source research process.
 
@@ -192,7 +191,7 @@ Short-term:
 - stabilize the current scraper and parser code;
 - document setup and local run flow;
 - add tests for extraction helpers;
-- remove or complete dead prototype code.
+- keep local drivers, logs, and generated outputs out of Git.
 
 Mid-term:
 

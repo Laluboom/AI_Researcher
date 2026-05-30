@@ -14,10 +14,9 @@
     "todo.md"
   ],
   "confirmed_bugs": [
-    "AI_parser.py:27 — enumerate unpacked backwards, sends int index to Ollama instead of chunk text",
-    "main.py:2-4 — bare imports break when running from project root",
-    "scraper.py:33 — Service.stop() called on class after driver.quit(), dead broken code",
-    "url_lister.py — missing all Selenium imports and driver initialization, NameError on call"
+    "No automated tests for extraction helpers",
+    "Ollama model availability is assumed locally",
+    "Selenium/ChromeDriver availability is assumed locally"
   ],
-  "notes": "Previous last_run.json was from 2026-05-28 by agent Ramlal. Files updated with confirmed bugs from direct source inspection."
+  "notes": "Parser loop, package imports, ChromeDriver discovery, and dead url_lister draft were cleaned up during repository standardization."
 }

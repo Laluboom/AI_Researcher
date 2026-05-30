@@ -1,7 +1,9 @@
-import streamlit as st
-from scraper import (scrape_page , html_extractor, body_formatter, split_text) 
 import logging
-from AI_parser import parse_with_ollama
+
+import streamlit as st
+
+from ai_researcher.AI_parser import parse_with_ollama
+from ai_researcher.scraper import body_formatter, html_extractor, scrape_page, split_text
 
 logging.basicConfig(level=logging.INFO,
                     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',

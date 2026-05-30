@@ -1,7 +1,8 @@
 import selenium.webdriver as webdriver
 from selenium.webdriver.chrome.service import Service
 import logging
-import time
+import os
+import shutil
 from bs4 import BeautifulSoup
 
 logging.basicConfig(level=logging.INFO,
@@ -14,10 +15,11 @@ ScraperLogger = logging.getLogger('ScraperLogger')
 def scrape_page(url):
     ScraperLogger.info("Starting the Scaping of url")
     ScraperLogger.info("Starting the Chrome service")
-    chrome_driver_path = "../chromedriver.exe"
+    chrome_driver_path = os.getenv("CHROMEDRIVER_PATH") or shutil.which("chromedriver")
     options = webdriver.ChromeOptions()
     options.add_argument("--headless")
-    driver = webdriver.Chrome(service=Service(chrome_driver_path), options=options)
+    service = Service(chrome_driver_path) if chrome_driver_path else Service()
+    driver = webdriver.Chrome(service=service, options=options)
     
     try: 
         driver.get(url)
@@ -29,8 +31,6 @@ def scrape_page(url):
     finally:
         driver.quit()
         ScraperLogger.info("Exited the driver")
-    driver.quit()
-    Service.stop()
     
 def html_extractor(html):
     ScraperLogger.info("Extracting the HTML")

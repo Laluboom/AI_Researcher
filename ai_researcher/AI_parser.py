@@ -24,7 +24,7 @@ def parse_with_ollama(text_chunk, text_elaboration):
     prompt = ChatPromptTemplate.from_template(template)
     chain = prompt | model
     elaborated_text = []
-    for chunk, i in enumerate(text_chunk, start=1):
+    for i, chunk in enumerate(text_chunk, start=1):
         response = chain.invoke({"dom_content": chunk, "parse_description": text_elaboration})
         ScraperLogger.info(f"Elaboration {i} complete of {len(text_chunk)}")
         elaborated_text.append(response)

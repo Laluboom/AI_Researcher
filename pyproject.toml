@@ -2,7 +2,7 @@
 name = "ai-researcher"
 version = "0.1.0"
 description = ""
-authors = ["Lalu"]
+authors = []
 readme = "README.md"
 
 [tool.poetry.dependencies]
@@ -15,7 +15,6 @@ beautifulsoup4 = "^4.12.3"
 lxml = "^5.3.0"
 html5lib = "^1.1"
 python-dotenv = "^1.0.1"
-logging = "^0.4.9.6"
 
 
 [build-system]

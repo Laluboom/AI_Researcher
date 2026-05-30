@@ -24,16 +24,15 @@ Provide targeted extraction from a single scraped page while the repository’s 
 - The present implementation is still the single-page scrape/extract prototype in `ai_researcher/main.py`.
 - `README.md` mostly documents target architecture and repo direction, not a grounded current operating guide.
 - `tests/` contains only `__init__.py`, so test coverage is effectively absent from directly observed files.
-- `url_lister.py` is present but incomplete.
+- The old incomplete `url_lister.py` draft was removed during repo standardization.
 
 ## Gaps / risks
-- `AI_parser.py` likely passes the chunk index into the model instead of the chunk text.
-- `main.py` relies on top-level imports that may break depending on launch location.
-- `url_lister.py` references Selenium symbols that are not defined in that file.
-- The checked-in `chromedriver.exe` is Windows-specific.
-- Non-Windows runtime expectations are insufficient evidence from inspected files.
+- The Streamlit flow is still a prototype and has no automated coverage.
+- Ollama and the configured local model are assumed to be available.
+- Local ChromeDriver binaries are ignored; use a system driver or `CHROMEDRIVER_PATH`.
+- Selenium/Chrome availability is assumed and should be checked at startup.
 
 ## Next TODOs
-1. Fix `parse_with_ollama()` so it iterates as `(index, chunk)` and sends actual chunk text to `chain.invoke()`.
-2. Replace fragile imports in `ai_researcher/main.py` with package-safe imports and document the exact launch command that matches them.
-3. Add a real test module for `html_extractor()`, `body_formatter()`, and `split_text()`, then either complete or remove `url_lister.py` based on the intended architecture.
+1. Add startup checks for ChromeDriver, Chrome/Chromium, Ollama, and the configured Ollama model.
+2. Add tests for `html_extractor()`, `body_formatter()`, `split_text()`, and parser chunk handling with mocked Ollama calls.
+3. Decide whether the Selenium fetcher remains the primary collection path or becomes a fallback behind a broader research-source layer.
