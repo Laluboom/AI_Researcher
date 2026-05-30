@@ -1,0 +1,49 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments and local dependency folders
+.venv/
+venv/
+env/
+ENV/
+
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Local logs, browser drivers, and generated output
+*.log
+chromedriver*
+outputs/
+output/
+data/
+exports/
+tmp/
+temp/
+
+# Data files that may contain scraped or personal data
+*.csv
+*.xlsx
+*.jsonl
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor, OS, and local workspace files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
