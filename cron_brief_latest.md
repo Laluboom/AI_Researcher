@@ -1,38 +1,16 @@
-# Cron brief — AI_Researcher
+AI_Researcher was the oldest eligible project selected on 2026-06-01.
 
-Run time: 2026-05-28 10:00 Europe/London
+Changes made this run:
+- Added `ai_researcher/dependency_checks.py` to verify ChromeDriver, Chrome/Chromium, Ollama CLI, and the configured Ollama model before runtime.
+- Updated `ai_researcher/main.py` to show those checks in Streamlit and disable `Scrape` or `Elaborate Text` when prerequisites are missing.
+- Updated `ai_researcher/AI_parser.py` to resolve the Ollama model lazily from `OLLAMA_MODEL` instead of hard-coding it at import time.
 
-## Brief
-`AI_Researcher` is a local Python prototype for page-focused extraction. The current observed path is Streamlit UI -> Selenium page fetch -> BeautifulSoup body extraction -> Ollama-backed targeted extraction over text chunks.
+What was verified:
+- `python3 -m py_compile ai_researcher/*.py` passed.
+- Direct dependency probe confirmed `ollama` is installed, but `llama3.2:1b` is not installed.
+- No `chromedriver` or Chrome/Chromium browser binary was detected on this machine.
+- `git pull --ff-only` failed because the configured SSH remote could not be reached due to local SSH config permission errors.
 
-## Purpose
-Provide targeted extraction from a single scraped page while the repository’s `README.md` frames a larger future research-agent system.
-
-## Stack
-- Python / Poetry
-- Streamlit
-- Selenium
-- BeautifulSoup
-- LangChain + Ollama
-
-## Likely entry points
-- `ai_researcher/main.py`
-- `ai_researcher/scraper.py`
-- `ai_researcher/AI_parser.py`
-
-## Current state
-- The present implementation is still the single-page scrape/extract prototype in `ai_researcher/main.py`.
-- `README.md` mostly documents target architecture and repo direction, not a grounded current operating guide.
-- `tests/` contains only `__init__.py`, so test coverage is effectively absent from directly observed files.
-- The old incomplete `url_lister.py` draft was removed during repo standardization.
-
-## Gaps / risks
-- The Streamlit flow is still a prototype and has no automated coverage.
-- Ollama and the configured local model are assumed to be available.
-- Local ChromeDriver binaries are ignored; use a system driver or `CHROMEDRIVER_PATH`.
-- Selenium/Chrome availability is assumed and should be checked at startup.
-
-## Next TODOs
-1. Add startup checks for ChromeDriver, Chrome/Chromium, Ollama, and the configured Ollama model.
-2. Add tests for `html_extractor()`, `body_formatter()`, `split_text()`, and parser chunk handling with mocked Ollama calls.
-3. Decide whether the Selenium fetcher remains the primary collection path or becomes a fallback behind a broader research-source layer.
+Current follow-up:
+- Install the Python dependencies from `pyproject.toml`, then launch the Streamlit app to verify the UI end-to-end.
+- Add tests for `scraper.py` helpers and the parser chunk loop.

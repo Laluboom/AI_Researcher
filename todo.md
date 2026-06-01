@@ -1,7 +1,9 @@
 # TODOs
 
-1. **Add startup dependency checks** — verify ChromeDriver, Chrome/Chromium, Ollama, and the configured Ollama model before the Streamlit workflow starts.
+1. [done] **Add startup dependency checks** — completed in `ai_researcher/dependency_checks.py:1-105`, `ai_researcher/main.py:20-58`, and `ai_researcher/AI_parser.py:24-32`.
 
-2. **Set up a local environment** — install dependencies from `pyproject.toml` with Poetry, or create `.venv` locally. Keep `.venv`, logs, drivers, and generated data ignored.
+2. **Set up a local environment and smoke-test the app** — install the dependencies declared in `pyproject.toml:1-18`, then launch `ai_researcher/main.py:17-63` through Streamlit to confirm the new dependency panel and button gating behave correctly with real packages installed.
 
-3. **Add tests for extraction helpers** — cover `html_extractor()`, `body_formatter()`, `split_text()`, and the parser chunk loop with mocked Ollama calls.
+3. **Add tests for extraction helpers** — cover `html_extractor()`, `body_formatter()`, and `split_text()` in `ai_researcher/scraper.py:26-44`, plus the parser chunk loop in `ai_researcher/AI_parser.py:30-38` with mocked Ollama responses.
+
+4. **Handle scrape failures before HTML parsing** — guard the `scrape_page()` result before passing it to `html_extractor()` in `ai_researcher/main.py:43-47` so a Selenium/navigation failure does not cascade into secondary errors.

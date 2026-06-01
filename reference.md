@@ -1,6 +1,6 @@
 # Reference — AI_Researcher
 
-_Last refreshed: 2026-05-29_
+_Last refreshed: 2026-06-01_
 
 ## Purpose
 Local research automation prototype — Streamlit UI accepts a URL, Selenium fetches the page, BeautifulSoup extracts visible body text, and an Ollama-backed LangChain prompt extracts targeted information from text chunks. Long-term direction: multi-agent MCP-style research pipeline.
@@ -10,7 +10,7 @@ Local research automation prototype — Streamlit UI accepts a URL, Selenium fet
 - Streamlit (UI)
 - Selenium + ChromeDriver (page fetching)
 - BeautifulSoup4 + lxml + html5lib (HTML parsing)
-- LangChain + langchain-ollama (LLM extraction, model: `llama3.2:1b`)
+- LangChain + langchain-ollama (LLM extraction, default model: `llama3.2:1b`, overridable with `OLLAMA_MODEL`)
 - python-dotenv
 
 ## Entry Point
@@ -22,16 +22,17 @@ poetry run streamlit run ai_researcher/main.py
 ## Key Files
 | File | Role |
 |------|------|
-| `ai_researcher/main.py` | Streamlit app — URL input, scrape, elaborate text flow |
+| `ai_researcher/main.py` | Streamlit app — now shows startup dependency checks and disables blocked actions |
+| `ai_researcher/dependency_checks.py` | Local environment inspection for ChromeDriver, browser, Ollama CLI, and configured Ollama model |
 | `ai_researcher/scraper.py` | `scrape_page()`, `html_extractor()`, `body_formatter()`, `split_text()` |
-| `ai_researcher/AI_parser.py` | `parse_with_ollama()` — LangChain + Ollama extraction loop |
+| `ai_researcher/AI_parser.py` | `parse_with_ollama()` — LangChain + Ollama extraction loop using the configured model name |
 | `pyproject.toml` | Poetry dependency manifest |
-| `chromedriver.exe` | Optional local ChromeDriver binary — ignored by Git |
 
-## Known Bugs (confirmed by code inspection)
-1. The current Streamlit prototype has no automated tests.
-2. The Selenium fetcher is still a fallback-style scraper, not a full evidence collection layer.
-3. Ollama model availability is assumed locally and should be checked at startup.
+## Confirmed State
+1. Startup dependency checks are implemented in `ai_researcher/dependency_checks.py` and surfaced in the UI by `ai_researcher/main.py`.
+2. On this machine, `ollama` is installed and `ollama list` works, but `llama3.2:1b` is not installed. Only `nomic-embed-text:latest` was reported.
+3. No `chromedriver`, `google-chrome`, `chromium`, or `chromium-browser` binary was found via `PATH`, and neither `CHROMEDRIVER_PATH` nor `CHROME_BINARY_PATH` was set during this run.
+4. `git pull --ff-only` could not refresh the repo because the configured SSH remote failed with `Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf`.
 
-## Run Status (2026-05-29)
-Cannot run — no `.venv` present, required packages not in system Python. Syntax check passed on all source files.
+## Run Status (2026-06-01)
+Selected todo item completed: startup dependency checks now block the Streamlit scrape and parse actions until required local binaries and the configured Ollama model are available. Source files passed `python3 -m py_compile`, but the full app was not launched because the project dependencies are still not installed locally.

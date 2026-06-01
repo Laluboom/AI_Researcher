@@ -1,22 +1,30 @@
 {
-  "date": "2026-05-29",
+  "date": "2026-06-01",
   "run_attempted": true,
-  "run_succeeded": false,
-  "run_status": "cannot_run — no .venv present, required packages not in system Python",
-  "syntax_check": "passed — all 4 source files compiled without error",
+  "run_succeeded": "partial",
+  "run_status": "Startup dependency checks added and verified. UI now disables scrape/parsing when ChromeDriver, browser, Ollama, or the configured model are missing. Full app launch still blocked by missing local project dependencies.",
+  "syntax_check": "passed — python3 -m py_compile ai_researcher/*.py",
+  "commands_run": {
+    "git pull --ff-only": "failed — SSH config permissions blocked remote access",
+    "python3 -m py_compile ai_researcher/*.py": "OK",
+    "PYTHONPATH=... python3 dependency_checks probe": "OK — ChromeDriver missing, browser missing, ollama present, llama3.2:1b missing"
+  },
   "files_inspected": [
     "pyproject.toml",
     "ai_researcher/main.py",
     "ai_researcher/scraper.py",
     "ai_researcher/AI_parser.py",
-    "ai_researcher/url_lister.py",
+    "ai_researcher/dependency_checks.py",
     "reference.md",
     "todo.md"
   ],
-  "confirmed_bugs": [
-    "No automated tests for extraction helpers",
-    "Ollama model availability is assumed locally",
-    "Selenium/ChromeDriver availability is assumed locally"
+  "issues_confirmed": [
+    "No Chrome/Chromium browser binary detected on PATH or via CHROME_BINARY_PATH",
+    "No ChromeDriver binary detected on PATH or via CHROMEDRIVER_PATH",
+    "Configured Ollama model llama3.2:1b not installed locally; ollama list only reported nomic-embed-text:latest",
+    "No automated tests cover scraper helpers or the parser chunk loop",
+    "git pull could not reach the configured remote because of SSH config permission errors on this machine"
   ],
-  "notes": "Parser loop, package imports, ChromeDriver discovery, and dead url_lister draft were cleaned up during repository standardization."
+  "next_review": "2026-06-01",
+  "notes": "This run completed todo item 1 by adding a local dependency inspection module and wiring the Streamlit UI to show status and disable blocked actions before runtime failures occur."
 }
