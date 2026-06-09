@@ -1,30 +1,27 @@
 {
-  "date": "2026-06-01",
+  "date": "2026-06-09",
   "run_attempted": true,
-  "run_succeeded": "partial",
-  "run_status": "Startup dependency checks added and verified. UI now disables scrape/parsing when ChromeDriver, browser, Ollama, or the configured model are missing. Full app launch still blocked by missing local project dependencies.",
-  "syntax_check": "passed — python3 -m py_compile ai_researcher/*.py",
-  "commands_run": {
-    "git pull --ff-only": "failed — SSH config permissions blocked remote access",
-    "python3 -m py_compile ai_researcher/*.py": "OK",
-    "PYTHONPATH=... python3 dependency_checks probe": "OK — ChromeDriver missing, browser missing, ollama present, llama3.2:1b missing"
+  "run_succeeded": "yes",
+  "run_status": "Completed TODO item 4 by guarding the Streamlit scrape flow against empty Selenium output and missing HTML body content before formatting.",
+  "verification_commands": {
+    "python3 -m py_compile Vellai/AI_Researcher/ai_researcher/main.py Vellai/AI_Researcher/ai_researcher/scraper.py Vellai/AI_Researcher/ai_researcher/AI_parser.py Vellai/AI_Researcher/ai_researcher/dependency_checks.py": "passed"
   },
   "files_inspected": [
-    "pyproject.toml",
-    "ai_researcher/main.py",
-    "ai_researcher/scraper.py",
-    "ai_researcher/AI_parser.py",
-    "ai_researcher/dependency_checks.py",
     "reference.md",
-    "todo.md"
+    "todo.md",
+    "last_run.json",
+    "cron_brief_latest.md",
+    "ai_researcher/main.py",
+    "ai_researcher/scraper.py"
   ],
-  "issues_confirmed": [
-    "No Chrome/Chromium browser binary detected on PATH or via CHROME_BINARY_PATH",
-    "No ChromeDriver binary detected on PATH or via CHROMEDRIVER_PATH",
-    "Configured Ollama model llama3.2:1b not installed locally; ollama list only reported nomic-embed-text:latest",
-    "No automated tests cover scraper helpers or the parser chunk loop",
-    "git pull could not reach the configured remote because of SSH config permission errors on this machine"
+  "files_changed": [
+    "reference.md",
+    "todo.md",
+    "last_run.json",
+    "cron_brief_latest.md",
+    "ai_researcher/main.py"
   ],
-  "next_review": "2026-06-01",
-  "notes": "This run completed todo item 1 by adding a local dependency inspection module and wiring the Streamlit UI to show status and disable blocked actions before runtime failures occur."
+  "git_commands_run": "none",
+  "notes": "This content-only cron run stayed inside Vellai/AI_Researcher and did not perform a full Streamlit smoke test because local project dependencies are still not installed.",
+  "next_review": "2026-06-16"
 }

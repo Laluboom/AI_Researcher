@@ -6,4 +6,4 @@
 
 3. **Add tests for extraction helpers** — cover `html_extractor()`, `body_formatter()`, and `split_text()` in `ai_researcher/scraper.py:26-44`, plus the parser chunk loop in `ai_researcher/AI_parser.py:30-38` with mocked Ollama responses.
 
-4. **Handle scrape failures before HTML parsing** — guard the `scrape_page()` result before passing it to `html_extractor()` in `ai_researcher/main.py:43-47` so a Selenium/navigation failure does not cascade into secondary errors.
+4. [done] **Handle scrape failures before HTML parsing** — completed in `ai_researcher/main.py:43-55` by stopping the Streamlit flow when `scrape_page()` returns no HTML or `html_extractor()` finds no `<body>`, so Selenium/navigation failures do not cascade into secondary errors.

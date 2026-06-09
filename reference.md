@@ -1,6 +1,6 @@
 # Reference — AI_Researcher
 
-_Last refreshed: 2026-06-01_
+_Last refreshed: 2026-06-09_
 
 ## Purpose
 Local research automation prototype — Streamlit UI accepts a URL, Selenium fetches the page, BeautifulSoup extracts visible body text, and an Ollama-backed LangChain prompt extracts targeted information from text chunks. Long-term direction: multi-agent MCP-style research pipeline.
@@ -34,5 +34,5 @@ poetry run streamlit run ai_researcher/main.py
 3. No `chromedriver`, `google-chrome`, `chromium`, or `chromium-browser` binary was found via `PATH`, and neither `CHROMEDRIVER_PATH` nor `CHROME_BINARY_PATH` was set during this run.
 4. `git pull --ff-only` could not refresh the repo because the configured SSH remote failed with `Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf`.
 
-## Run Status (2026-06-01)
-Selected todo item completed: startup dependency checks now block the Streamlit scrape and parse actions until required local binaries and the configured Ollama model are available. Source files passed `python3 -m py_compile`, but the full app was not launched because the project dependencies are still not installed locally.
+## Run Status (2026-06-09)
+Selected todo item completed: the Streamlit scrape flow in `ai_researcher/main.py` now stops cleanly when Selenium returns no HTML or when the fetched document has no `<body>`, avoiding secondary parsing errors after a failed scrape. Source files passed `python3 -m py_compile`, but the full app was not launched because the project dependencies are still not installed locally.

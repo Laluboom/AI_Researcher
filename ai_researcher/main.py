@@ -43,7 +43,17 @@ url = st.text_input("Enter the URL you wish to scrape: ")
 if st.button("Scrape", disabled=missing_scrape_dependency):
     st.write(f"Scraping {url}...")
     result = scrape_page(url)
+    if not result:
+        st.error("Scrape failed before HTML parsing. Check the URL and local browser setup.")
+        ScraperLogger.error("Scrape failed before HTML parsing")
+        st.stop()
+
     body_data = html_extractor(result)
+    if body_data is None:
+        st.error("Scrape completed, but no HTML body was found to format.")
+        ScraperLogger.error("HTML parsing stopped because no body element was found")
+        st.stop()
+
     formatted_body = body_formatter(body_data)
     ScraperLogger.info("Body data found and formatted")
     st.session_state.dom_content = formatted_body

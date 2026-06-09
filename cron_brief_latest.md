@@ -1,16 +1,13 @@
-AI_Researcher was the oldest eligible project selected on 2026-06-01.
+AI_Researcher was selected randomly from the eligible Vellai projects on 2026-06-09 after skipping projects in Idea stage and projects with a future `next_review`.
 
 Changes made this run:
-- Added `ai_researcher/dependency_checks.py` to verify ChromeDriver, Chrome/Chromium, Ollama CLI, and the configured Ollama model before runtime.
-- Updated `ai_researcher/main.py` to show those checks in Streamlit and disable `Scrape` or `Elaborate Text` when prerequisites are missing.
-- Updated `ai_researcher/AI_parser.py` to resolve the Ollama model lazily from `OLLAMA_MODEL` instead of hard-coding it at import time.
+- Updated `ai_researcher/main.py` so the Streamlit scrape flow stops with a clear error when `scrape_page()` returns no HTML.
+- Added a second guard in `ai_researcher/main.py` so formatting stops cleanly when `html_extractor()` finds no `<body>`.
 
 What was verified:
-- `python3 -m py_compile ai_researcher/*.py` passed.
-- Direct dependency probe confirmed `ollama` is installed, but `llama3.2:1b` is not installed.
-- No `chromedriver` or Chrome/Chromium browser binary was detected on this machine.
-- `git pull --ff-only` failed because the configured SSH remote could not be reached due to local SSH config permission errors.
+- `python3 -m py_compile Vellai/AI_Researcher/ai_researcher/main.py Vellai/AI_Researcher/ai_researcher/scraper.py Vellai/AI_Researcher/ai_researcher/AI_parser.py Vellai/AI_Researcher/ai_researcher/dependency_checks.py` passed.
+- No meaningful end-to-end app smoke test was run because local project dependencies are still not installed in this workspace.
 
 Current follow-up:
-- Install the Python dependencies from `pyproject.toml`, then launch the Streamlit app to verify the UI end-to-end.
+- Install the Python dependencies from `pyproject.toml`, then launch the Streamlit app to verify the dependency panel and scrape flow end-to-end.
 - Add tests for `scraper.py` helpers and the parser chunk loop.
